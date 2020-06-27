@@ -1,40 +1,29 @@
 <?php
 /**
  * Plugin Name: Save and Share Cart for WooCommerce
- * Plugin URI: http://sharethingz.com/
+ * Plugin URI: http://wc-cart.com/
  * Description: A WooCommerce plugin to share cart on different social media platforms.
- * Version: 1.0.8
+ * Version: 2.0.0
  * Author: Ankit Gade
  * Author URI: https://sharethingz.com/
  * Text Domain: wcssc
  * Domain Path: /i18n/languages/
  *
- * @package WooCommerce
+ * @package Ankit\WCSSC
  */
 
+namespace Ankit\WCSSC;
+
 if ( ! defined( 'ABSPATH' ) ) {
-	exit; // Exit if accessed directly.
+	wp_die( __( 'This operation is not allowed', 'wcssc' ) ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }
 
-if( !defined( 'WCSSC_BASE' ) ){
-    define( 'WCSSC_BASE', dirname(__FILE__) );
-}
+define( 'WCSSC_BASE', dirname( __FILE__ ) );
+define( 'WCSSC_BASE_FILE', __FILE__ );
+define( 'WCSSC_BASE_URL', plugins_url( basename( dirname( __FILE__ ) ) ) );
+define( 'WCSSC_ASSETS_BUILD', WCSSC_BASE_URL . '/assets/js/build' );
+define( 'WCSSC_ASSET_MANIFEST', WCSSC_BASE . '/assets/js/build/asset-manifest.json' );
 
-if( !defined( 'WCSSC_BASE_FILE' ) ){
-    define( 'WCSSC_BASE_FILE', __FILE__ );
-}
+require WCSSC_BASE . '/vendor/autoload.php';
 
-if( !defined( 'WCSSC_BASE_URL' ) ){
-    define( 'WCSSC_BASE_URL', plugins_url( basename( dirname(__FILE__) ) ) );
-}
-
-//Include main class
-if( !class_exists('WCSSC') ) {
-    include_once dirname( __FILE__ ) . '/classes/class-wcssc.php';
-}
-
-function WCSSC(){
-    return WCSSC::instance();
-}
-
-$GLOBALS['wcssc'] = WCSSC();
+$share_cart = new SaveShareCart();

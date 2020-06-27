@@ -2,16 +2,19 @@
 Contributors: wpgurudev
 Donate link: http://sharethingz.com
 Tags: woocommerce, cart, share, social, facebook, google, twitter, e-commerce, save
-Requires at least: 4.5.0
-Tested up to: 5.3.2
-Stable tag: 1.0.8
+Requires at least: 5.0.0
+Tested up to: 5.4.2
+Requires PHP: 7.2
+Stable tag: 2.0.0
 License: GPLv2 or later (of course!)
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Save and share woocommerce cart with anyone
 
 == Description ==
-This plugin allows you to save and share woocommerce cart directly from your store. This would help other users to do quick checkout with pre-populated cart.
+This plugin allows you to save and share WooCommerce cart directly from your store. This would help other users to do quick checkout with pre-populated cart.
+
+[Documentation for the plugin](https://github.com/ankitrox/share-cart/blob/master/README.md "Save and Share Cart for WooCommerce Documentation")
 
 = Features =
 
@@ -31,6 +34,20 @@ Place the downloaded plugin directory into your wordpress plugin directory.
 
 Activate it through the 'Plugins' section.
 
+== Frequently Asked Questions ==
+
+= Email is not getting sent or empty =
+You have to enter the email template in plugin settings. Go to `WooCommerce > Settings > Share Cart > Email > Email body`.
+
+= Captcha is throwing error =
+This plugin uses reCaptcha v2 (checkbox) for preventing attacks from bots which may abuse Save and Email features of the plugin.
+You must register the site with Google Recaptcha v2 (Tickbox).
+You can register the site for recaptcha here: https://www.google.com/recaptcha/admin/create
+
+= Where I can see the saved carts? =
+You can access the saved carts in "My accounts" section of WooCommerce. You should be able to see "Saved carts" menu in
+the account navigation.
+
 == Screenshots ==
 
 1. General Settings.
@@ -40,6 +57,13 @@ Activate it through the 'Plugins' section.
 5. Share cart pop-up.
 
 == Changelog ==
+
+= 2.0.0 =
+* Rewrite: Revamp entire plugin to use React.js components.
+* API: Use APIs to read/write data via plugin.
+* UI: Change the entire UI to be more intuitive.
+* Fix: Copy link to clipboard.
+* Fix: Translation domain.
 
 = 1.0.7 =
 * Hook: `wcssc_cart_saved` added in save_cart function.
@@ -72,3 +96,10 @@ Activate it through the 'Plugins' section.
 
 = 1.0.0 =
 * First release.
+
+== Upgrade Notice ==
+
+= 2.0.0 =
+* Complete revamp of the plugin.
+* React.JS based components, more fast and intuitive user interface.
+* WP REST API for data communication.
