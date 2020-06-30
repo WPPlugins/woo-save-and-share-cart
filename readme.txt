@@ -5,7 +5,7 @@ Tags: woocommerce, cart, share, social, facebook, google, twitter, e-commerce, s
 Requires at least: 5.0.0
 Tested up to: 5.4.2
 Requires PHP: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later (of course!)
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,11 +28,21 @@ This plugin allows you to save and share WooCommerce cart directly from your sto
 * For customization according to your need contact: https://www.facebook.com/shrthngz
 
 == Installation ==
-Install Save and Share Cart for WooCommerce from the 'Plugins' section in your dashboard (Plugins > Add New > Search for Save and Share Cart for WooCommerce ).
+1. Install Save and Share Cart for WooCommerce from the 'Plugins' section in your dashboard (Plugins > Add New > Search for Save and Share Cart for WooCommerce ).
 
-Place the downloaded plugin directory into your wordpress plugin directory.
+2. Alternatively, you can [download](https://downloads.wordpress.org/plugin/woo-save-and-share-cart.zip) the plugin from the repository. Unzip it and upload it to the plugins folder of your WordPress installation (wp-content/plugins/ directory of your WordPress installation).
 
-Activate it through the 'Plugins' section.
+3. Activate it through the 'Plugins' section.
+
+**Notes**
+
+* You should have WordPress version 5.0+ in order to use this plugin.
+
+* You should register your site in reCaptcha v2 (Tickbox). You can register the reCaptcha v2 from [this link](https://www.google.com/recaptcha/admin/create)
+
+* Notice in following image, reCaptcha v2 with tickbox type is selected.
+
+[reCaptcha v2 Tickbox](https://sharethingz.com/wp-content/uploads/2020/06/Screen-Shot-2020-06-27-at-9.31.17-AM.png)
 
 == Frequently Asked Questions ==
 
@@ -48,6 +58,9 @@ You can register the site for recaptcha here: https://www.google.com/recaptcha/a
 You can access the saved carts in "My accounts" section of WooCommerce. You should be able to see "Saved carts" menu in
 the account navigation.
 
+= How to localize the plugin in other languages? =
+Detailed documentation for localization process is [here](https://github.com/ankitrox/share-cart#translation)
+
 == Screenshots ==
 
 1. General Settings.
@@ -57,6 +70,10 @@ the account navigation.
 5. Share cart pop-up.
 
 == Changelog ==
+
+= 2.0.1 =
+* Add support for localization in JS.
+* Fix: Bundled products not getting added back to cart.
 
 = 2.0.0 =
 * Rewrite: Revamp entire plugin to use React.js components.
@@ -98,6 +115,10 @@ the account navigation.
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+* Added support for localization.
+* Fix: Support to add bundled products.
 
 = 2.0.0 =
 * Complete revamp of the plugin.
