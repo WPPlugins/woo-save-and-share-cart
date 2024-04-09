@@ -23,7 +23,13 @@ class ComposerStaticInit424535a20e0d05a18e5d92770c18a097
     public static $classMap = array (
         'Ankit\\WCSSC\\API\\API_Manager' => __DIR__ . '/../..' . '/Includes/API/API_Manager.php',
         'Ankit\\WCSSC\\API\\Controllers\\SavedCarts_Controller' => __DIR__ . '/../..' . '/Includes/API/Controllers/SavedCarts_Controller.php',
+        'Ankit\\WCSSC\\API\\Endpoints\\EmailCart' => __DIR__ . '/../..' . '/Includes/API/Endpoints/EmailCart.php',
+        'Ankit\\WCSSC\\API\\Endpoints\\GetLink' => __DIR__ . '/../..' . '/Includes/API/Endpoints/GetLink.php',
+        'Ankit\\WCSSC\\API\\Endpoints\\SaveCart' => __DIR__ . '/../..' . '/Includes/API/Endpoints/SaveCart.php',
         'Ankit\\WCSSC\\Admin\\Admin' => __DIR__ . '/../..' . '/Includes/Admin/Admin.php',
+        'Ankit\\WCSSC\\Admin\\Sections\\Email' => __DIR__ . '/../..' . '/Includes/Admin/Sections/Email.php',
+        'Ankit\\WCSSC\\Admin\\Sections\\General' => __DIR__ . '/../..' . '/Includes/Admin/Sections/General.php',
+        'Ankit\\WCSSC\\Admin\\Sections\\SaveCart' => __DIR__ . '/../..' . '/Includes/Admin/Sections/SaveCart.php',
         'Ankit\\WCSSC\\Admin\\Settings' => __DIR__ . '/../..' . '/Includes/Admin/Settings.php',
         'Ankit\\WCSSC\\Frontend\\Cart' => __DIR__ . '/../..' . '/Includes/Frontend/Cart.php',
         'Ankit\\WCSSC\\Frontend\\Enqueue' => __DIR__ . '/../..' . '/Includes/Frontend/Enqueue.php',
