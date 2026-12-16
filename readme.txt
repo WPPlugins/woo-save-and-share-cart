@@ -1,151 +1,249 @@
 === Save and Share Cart for WooCommerce ===
 Contributors: wpgurudev
-Donate link: http://sharethingz.com
-Tags: woocommerce, cart, share, social, save
-Requires at least: 5.2.0
-Tested up to: 6.5.2
-Requires PHP: 7.2
-Stable tag: 2.0.10
-License: GPLv2 or later (of course!)
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Donate link: https://ankitgade.in
+Tags: woocommerce, share cart, save cart, cart link, wishlist
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 3.0.0
+WC requires at least: 8.3
+WC tested up to: 11.3
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Save and share woocommerce cart with anyone
+Shoppers share their cart as a link or save it for later. Works with the Cart, Checkout and Mini-Cart blocks and with classic WooCommerce themes.
 
 == Description ==
-This plugin allows you to save and share WooCommerce cart directly from your store. This would help other users to do quick checkout with pre-populated cart.
 
-[Documentation for the plugin](https://github.com/ankitrox/share-cart/blob/master/README.md "Save and Share Cart for WooCommerce Documentation")
+**Turn a cart into a link.** Shoppers press **Share cart**, pick WhatsApp, email, Facebook or any other option, and send the link. Whoever opens it sees the same products with today's prices and adds them all to their own cart in one click.
 
-= Features =
+Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account.
 
-* Allows customers to share cart with other people with similar interest.
-* Other people can perform directly checkout after viewing shared cart.
-* Saved carts can be used as wishlist-type.
-* Useful to take support from customer care by sharing carts with them.
-* Adding links to newsletters, ads or communications to quickly add products or sets of products to customers’ carts with one click. Increasing sales!
-* Helps in more conversions!
-* Strong support.
-* For customization according to your need contact: https://www.facebook.com/shrthngz
+It works out of the box with the WooCommerce **Cart and Checkout blocks** (the default since WooCommerce 8.3), the **Mini-Cart block** and the classic cart, checkout and mini cart widget. No page editing needed: activate the plugin and the button is there.
+
+= How it works =
+
+1. A shopper fills their cart and presses **Share cart**.
+2. They copy the link or share it on WhatsApp, Facebook, X, Telegram, LinkedIn, by email or through their phone's share sheet.
+3. The person who opens the link sees the products, prices and stock, and presses **Add these products to my cart**.
+4. They go straight to the cart, ready to check out.
+
+= Sharing =
+
+* **Many ways to share:** Facebook, X (Twitter), WhatsApp, Telegram, LinkedIn, email, copy link and the device's own share sheet. Turn each one on or off.
+* **Email the cart** from your store, with your own sender name, address and message.
+* **One link per cart:** sharing the same cart again returns the same link.
+* **Link previews:** shared links show a title and product image in chats and social posts (Open Graph).
+* **Variable products** keep the chosen size, color and other options.
+
+= Saved carts =
+
+* Logged-in customers name and save a cart, with an optional note.
+* Saved carts are listed under **My Account > Saved carts**, where customers can add them back to their cart, copy their link or delete them.
+* Rename the menu item and the cart name field to suit your store.
+
+= Fits your store =
+
+* **Cart, Checkout and Mini-Cart blocks**, plus the classic cart, checkout and mini cart widget. Choose where the button appears.
+* In the Cart and Checkout blocks the button is a block of its own: move it within the order summary in the Site Editor.
+* Place the button anywhere else with the **Share Cart block** or the `[wcssc_share_cart]` shortcode.
+* **Shared cart pages** use your theme, show live prices and stock, and are kept out of search engines.
+* **Works with page caching:** "Add to my cart" links work on cached pages, and products that are no longer for sale are skipped with a notice.
+* Choose whether a shared cart **replaces** or is **added to** the visitor's cart.
+* Lightweight: the plugin loads its scripts only where a button is shown, and nothing from external CDNs.
+* Compatible with **High-Performance Order Storage (HPOS)** and translation ready.
+
+= See what sharing brings in =
+
+The **WooCommerce > Share Cart** page shows the last 30 days at a glance:
+
+* links shared and opened, carts added to a cart, orders and revenue from shared carts;
+* the top carts and the latest activity;
+* the channel each link was shared through (WhatsApp, email…) and any UTM tags, so orders can be traced back to them.
+
+Each cart's edit screen lists its products and its own activity.
+
+= Security and privacy =
+
+* Optional bot protection with **Google reCAPTCHA v2** or **Cloudflare Turnstile**, verified on the server.
+* Emails are rate limited per visitor.
+* Links use random tokens, so carts cannot be guessed.
+* **No IP addresses are stored.** Visitors are counted with an anonymous id that changes every day. Activity recording can be turned off.
+* Saved carts and activity are included in the WordPress **personal data export and erase** tools.
+* Optionally delete old share links automatically, and all plugin data when the plugin is deleted.
+
+= Upgrading from 2.x =
+
+Version 3 is a complete rewrite that keeps everything you already have: links shared years ago still open, and saved carts, settings, template overrides and REST routes keep working. Stored carts are converted to a lighter format in the background.
+
+= For developers =
+
+Add share channels and button placements, attach your own data to carts, control who can open a link, add tabs to the Share Cart admin page and record your own activity types. See the [developer documentation on GitHub](https://github.com/ankitrox/share-cart/blob/master/README.md).
+
+== Use cases ==
+
+* **Get a second opinion:** a shopper sends their cart to a partner, friend or family member before buying.
+* **Gift lists and group orders:** someone puts together a list of products and shares it, and others buy from it.
+* **Customer support:** a shopper shares their cart so your team sees exactly what they have. Or your team builds a cart and sends the link to the customer.
+* **Sales and quotes:** your staff prepare a cart for a business customer, who checks out in one click.
+* **Bundles in marketing:** put a ready-made cart link in a newsletter, social post or ad ("Everything you need for your first aquarium") so customers add the whole set at once.
+* **Influencers and creators:** creators share their favourite products as one cart, and the UTM tags show which links brought in orders.
+* **Shop now, buy later:** customers save carts for the next payday, a recurring order or a project, like a wish list.
 
 == Installation ==
-1. Install Save and Share Cart for WooCommerce from the 'Plugins' section in your dashboard (Plugins > Add New > Search for Save and Share Cart for WooCommerce ).
 
-2. Alternatively, you can [download](https://downloads.wordpress.org/plugin/woo-save-and-share-cart.zip) the plugin from the repository. Unzip it and upload it to the plugins folder of your WordPress installation (wp-content/plugins/ directory of your WordPress installation).
+= Automatic installation =
 
-3. Activate it through the 'Plugins' section.
+1. In your WordPress admin, go to **Plugins > Add New Plugin**.
+2. Search for "Save and Share Cart for WooCommerce", then press **Install Now** and **Activate**.
 
-**Notes**
+= Manual installation =
 
-* You should have WordPress version 5.0+ in order to use this plugin.
+1. Download the plugin and upload the `woo-save-and-share-cart` folder to `wp-content/plugins/`.
+2. Activate it under **Plugins**.
 
-* You should register your site in reCaptcha v2 (Tickbox). You can register the reCaptcha v2 from [this link](https://www.google.com/recaptcha/admin/create)
+= Getting started =
 
-* Notice in following image, reCaptcha v2 with tickbox type is selected.
+WooCommerce must be installed and active.
 
-[reCaptcha v2 Tickbox](https://sharethingz.com/wp-content/uploads/2020/06/Screen-Shot-2020-06-27-at-9.31.17-AM.png)
+1. Go to **WooCommerce > Settings > Share Cart**.
+2. Under **General**, choose where the button appears and which sharing options shoppers get.
+3. Under **Email**, set the sender and the message, if you enabled email sharing.
+4. Optionally, turn on a captcha under **Security**.
+
+The button appears in the Cart block, the classic cart page and the mini cart straight away. To move it inside the Cart block, edit the cart page in the Site Editor: it is the **Share Cart Button** block in the order summary.
 
 == Frequently Asked Questions ==
 
-= Email is not getting sent or empty =
-You have to enter the email template in plugin settings. Go to `WooCommerce > Settings > Share Cart > Email > Email body`.
+= Does it work with the Cart and Checkout blocks? =
 
-= Captcha is throwing error =
-This plugin uses reCaptcha v2 (checkbox) for preventing attacks from bots which may abuse Save and Email features of the plugin.
-You must register the site with Google Recaptcha v2 (Tickbox).
-You can register the site for recaptcha here: https://www.google.com/recaptcha/admin/create
+Yes. The button is added to the Cart block automatically, and you can also show it in the Checkout block, the Mini-Cart block, the classic cart and checkout pages and the classic mini cart widget. Choose under WooCommerce > Settings > Share Cart > General > Show the button in.
 
-= Where I can see the saved carts? =
-You can access the saved carts in "My accounts" section of WooCommerce. You should be able to see "Saved carts" menu in
-the account navigation.
+= The button does not show up. What should I check? =
 
-= How to localize the plugin in other languages? =
-Detailed documentation for localization process is [here](https://github.com/ankitrox/share-cart#translation)
+Make sure the place you are looking at (for example "Cart block" or "Classic cart page") is selected under **Show the button in**, and that at least one sharing option is enabled. If your store is in WooCommerce "Coming soon" mode, store pages are hidden from visitors.
+
+= Can I put the button somewhere else? =
+
+Yes. Add the **Share Cart** block in the editor, or use the `[wcssc_share_cart]` shortcode. To show a text link instead of a button, use `[wcssc_share_cart variant="link"]`.
+
+= Do shoppers need an account? =
+
+No. Anyone can share a cart. Saving carts to My Account needs a logged-in customer.
+
+= Where do customers find their saved carts? =
+
+Under **My Account > Saved carts**. The **Save cart** option must be enabled under General > Sharing options. You can rename the menu item under Saved carts.
+
+= What happens when someone opens a shared link? =
+
+They see the products with current prices and stock, and a button to add them all to their cart. If a product is no longer for sale it is skipped, and the shopper is told. By default the shared products replace their cart; under Advanced you can add them to the cart instead.
+
+= Are coupons shared too? =
+
+No. A shared cart contains the products, quantities and chosen options. Prices always come from your store when the link is opened.
+
+= Do old links keep working after I update from version 2? =
+
+Yes. Links, saved carts and settings from 2.x keep working, and so do theme overrides of `single-saved-cart.php`.
+
+= Can share links expire? =
+
+Yes. Under **Advanced > Delete shared links after (days)**, links older than the number of days you set are deleted every day. Carts that customers saved are never deleted. Leave it at 0 to keep links forever.
+
+= How do I stop bots from abusing the share and email features? =
+
+Emails are rate limited per visitor (Email > Emails per visitor per hour). You can also turn on Google reCAPTCHA v2 or Cloudflare Turnstile under **Security**. Enter both the site key and the secret key, so answers are checked on the server.
+
+= Emails are not being sent. What can I do? =
+
+The plugin sends emails with WordPress, like WooCommerce does. If other store emails do not arrive either, install an SMTP plugin. Also check that the email body under **Email** contains `{cart_link}`.
+
+= Can I see which shared carts led to orders? =
+
+Yes. **WooCommerce > Share Cart** shows how many links were shared and opened, how many carts were loaded, and the orders and revenue that came from shared carts, along with the top carts and recent activity.
+
+= Does the plugin store personal data? =
+
+Saved carts belong to the customer who saved them. Activity records do not include IP addresses or email recipients: visitors are counted with an anonymous id that changes daily. Both are included in the WordPress personal data export and erase tools, and activity recording can be turned off under Advanced.
+
+= Does it work with page caching? =
+
+Yes. Share buttons and "Add to my cart" links work on cached pages.
+
+= Can I change how the shared cart page looks? =
+
+Yes. Copy `templates/single-saved-cart.php` from the plugin to `yourtheme/woocommerce/single-saved-cart.php` and edit the copy. You can also change the page title under General.
+
+= Is it compatible with HPOS? =
+
+Yes. The plugin supports WooCommerce High-Performance Order Storage.
+
+= What happens to my data if I delete the plugin? =
+
+It is kept, so nothing is lost if you reinstall. To remove all carts, activity and settings, tick **Advanced > Uninstall** before deleting the plugin.
+
+= How do I translate the plugin? =
+
+Help translate it on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/woo-save-and-share-cart/).
+
+== External services ==
+
+The plugin only contacts other services in the cases below.
+
+**Google reCAPTCHA** (only if you select it under Security). The reCAPTCHA script is loaded from google.com in the share dialog. When a visitor shares or emails a cart, the captcha answer, the visitor's IP address and your secret key are sent to Google to check the answer. [Terms of service](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+
+**Cloudflare Turnstile** (only if you select it under Security). The Turnstile script is loaded from challenges.cloudflare.com in the share dialog. When a visitor shares or emails a cart, the captcha answer, the visitor's IP address and your secret key are sent to Cloudflare to check the answer. [Terms of service](https://www.cloudflare.com/website-terms/), [privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+**Social networks and messaging apps.** When a shopper chooses Facebook, X, WhatsApp, Telegram or LinkedIn, the plugin opens that service's share page with the cart link, in the shopper's browser. Nothing is sent before the shopper chooses one. Each service's own terms and privacy policy apply: [Facebook](https://www.facebook.com/privacy/policy/), [X](https://x.com/en/privacy), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy), [Telegram](https://telegram.org/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy).
 
 == Screenshots ==
 
-1. General Settings.
-2. Email Settings.
+1. General settings: where the button appears, button text and sharing options.
+2. Email settings: sender, message and rate limit.
 3. Saved cart settings.
-4. Share cart button.
-5. Share cart pop-up.
+4. The Share cart button in the Cart block.
+5. The share dialog with the link, sharing options and Save cart.
+6. WooCommerce > Share Cart overview: links shared and opened, carts loaded, orders and revenue.
+7. Emailing a cart from the share dialog.
+8. Saving a cart with a name and a note.
 
 == Changelog ==
 
+= 3.0.0 =
+
+A complete rewrite. Everything from 2.x keeps working.
+
+* New: the share button works in the Cart, Checkout and Mini-Cart blocks and the classic mini cart widget.
+* New: "Share Cart" block and `[wcssc_share_cart]` shortcode.
+* New: Telegram, LinkedIn and device share sheet options. Twitter is now X. Skype was removed (the service was shut down).
+* New: WooCommerce > Share Cart page with an overview of the last 30 days: links shared and opened, carts loaded, orders and revenue from shared carts, top carts and recent activity. Each cart shows its own activity.
+* New: shared links record the channel they were shared through and any UTM tags, so orders can be attributed to them. No IP addresses are stored, and recording can be turned off.
+* New: link previews (Open Graph) and optional automatic deletion of old share links.
+* New: choose whether a shared cart replaces or is added to the visitor's cart.
+* New: Cloudflare Turnstile, server-side captcha verification and email rate limiting.
+* New: personal data export and erase for saved carts and activity, and an opt-in "delete data on uninstall".
+* New: HPOS compatibility.
+* Developers: new architecture (service container, repositories, REST controllers) and hooks to extend carts, access, the share dialog, activity and the admin page. See the README on GitHub.
+* Improvement: shared links use random tokens; sharing the same cart again returns the same link.
+* Improvement: the dialog no longer loads Bootstrap, React or Font Awesome from a CDN, and scripts load only where a button is shown.
+* Improvement: "Add to my cart" links work on cached pages, skip products that are no longer available and tell the shopper.
+* Fix: the share button did not appear with the Cart block.
+* Fix: PHP 8.1+ deprecation notices and a JavaScript error when closing the dialog.
+* Compatibility: links, saved carts, settings, REST routes and template overrides from 2.x keep working. Stored carts are converted to a lighter format in the background.
+* Requirements: WordPress 6.6, WooCommerce 8.3 and PHP 7.4 or later.
+
+= 2.0.10 =
+
+* Fix: the compiled JavaScript and CSS files were missing from the release.
+
 = 2.0.9 =
 
-* Fix: fatal error for autoloading classes.
+* Fix: fatal error when autoloading classes.
 
-
-= 2.0.8 =
-
-* Fix: fatal error vendor not found.
-
-
-= 2.0.7 =
-
-* Minor internal adjustments in code.
-
-= 2.0.4 =
-* JSX issue fixes.
-* Default user for `formed` carts.
-* Fix: Captcha is now optional.
-* Fix: CSS only for modal.
-* Performance: Optimize build.
-* Performance: Load scripts and styles only on cart and account page.
-
-= 2.0.3 =
-* Default user for `formed` carts.
-
-= 2.0.2 =
-* Fix: Captcha is now optional.
-* Fix: CSS only for modal.
-* Performance: Optimize build.
-* Performance: Load scripts and styles only on cart and account page.
-
-= 2.0.1 =
-* Add support for localization in JS.
-* Fix: Bundled products not getting added back to cart.
-
-= 2.0.0 =
-* Rewrite: Revamp entire plugin to use React.js components.
-* API: Use APIs to read/write data via plugin.
-* UI: Change the entire UI to be more intuitive.
-* Fix: Copy link to clipboard.
-* Fix: Translation domain.
-
-= 1.0.7 =
-* Hook: `wcssc_cart_saved` added in save_cart function.
-* JS: `sharebox_updated` event added for modal update.
-* Feature: Total quantity and Total price in cart template.
-
-= 1.0.6 =
-* Fix: Icon breaking on single saved cart page.
-
-= 1.0.5 =
-* Update: Fontawesome to version 5.x
-* Fix: Fix icon classes.
-
-= 1.0.4 =
-* Fix: Ajax loader displaying on non-wc pages.
-* Fix: Share cart button text not changing.
-* Feature: Copy to clipboard option.
-
-= 1.0.3 =
-* Filter to add custom shared cart single template.
-* Description field for save cart.
-
-= 1.0.2 =
-* Bug fix: Remove saved cart.
-
-= 1.0.1 =
-* Default title for saved cart pages in settings.
-* Docblock changes.
-* Code formatting.
-
-= 1.0.0 =
-* First release.
+[See the changelog of earlier versions](https://plugins.trac.wordpress.org/browser/woo-save-and-share-cart/trunk/changelog.txt).
 
 == Upgrade Notice ==
 
-= 2.0.5 =
-* Fix: After creating the shared cart, link showing no cart.
+= 3.0.0 =
+Major update with Cart, Checkout and Mini-Cart block support. Links, saved carts and settings keep working. Needs WordPress 6.6, WooCommerce 8.3 and PHP 7.4. Using reCAPTCHA? Add your secret key under Share Cart > Security.

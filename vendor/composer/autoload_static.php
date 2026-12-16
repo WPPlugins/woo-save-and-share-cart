@@ -4,51 +4,117 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit424535a20e0d05a18e5d92770c18a097
+class ComposerStaticInit8c564ceb79bef846a7977c95b802acd4
 {
     public static $prefixLengthsPsr4 = array (
-        'A' => 
+        'A' =>
         array (
             'Ankit\\WCSSC\\' => 12,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Ankit\\WCSSC\\' => 
+        'Ankit\\WCSSC\\' =>
         array (
-            0 => __DIR__ . '/../..' . '/Includes',
+            0 => __DIR__ . '/../..' . '/src/php',
         ),
     );
 
     public static $classMap = array (
-        'Ankit\\WCSSC\\API\\API_Manager' => __DIR__ . '/../..' . '/Includes/API/API_Manager.php',
-        'Ankit\\WCSSC\\API\\Controllers\\SavedCarts_Controller' => __DIR__ . '/../..' . '/Includes/API/Controllers/SavedCarts_Controller.php',
-        'Ankit\\WCSSC\\API\\Endpoints\\EmailCart' => __DIR__ . '/../..' . '/Includes/API/Endpoints/EmailCart.php',
-        'Ankit\\WCSSC\\API\\Endpoints\\GetLink' => __DIR__ . '/../..' . '/Includes/API/Endpoints/GetLink.php',
-        'Ankit\\WCSSC\\API\\Endpoints\\SaveCart' => __DIR__ . '/../..' . '/Includes/API/Endpoints/SaveCart.php',
-        'Ankit\\WCSSC\\Admin\\Admin' => __DIR__ . '/../..' . '/Includes/Admin/Admin.php',
-        'Ankit\\WCSSC\\Admin\\Sections\\Email' => __DIR__ . '/../..' . '/Includes/Admin/Sections/Email.php',
-        'Ankit\\WCSSC\\Admin\\Sections\\General' => __DIR__ . '/../..' . '/Includes/Admin/Sections/General.php',
-        'Ankit\\WCSSC\\Admin\\Sections\\SaveCart' => __DIR__ . '/../..' . '/Includes/Admin/Sections/SaveCart.php',
-        'Ankit\\WCSSC\\Admin\\Settings' => __DIR__ . '/../..' . '/Includes/Admin/Settings.php',
-        'Ankit\\WCSSC\\Frontend\\Cart' => __DIR__ . '/../..' . '/Includes/Frontend/Cart.php',
-        'Ankit\\WCSSC\\Frontend\\Enqueue' => __DIR__ . '/../..' . '/Includes/Frontend/Enqueue.php',
-        'Ankit\\WCSSC\\Frontend\\Frontend' => __DIR__ . '/../..' . '/Includes/Frontend/Frontend.php',
-        'Ankit\\WCSSC\\Frontend\\Rewrite' => __DIR__ . '/../..' . '/Includes/Frontend/Rewrite.php',
-        'Ankit\\WCSSC\\Interfaces\\Endpoint' => __DIR__ . '/../..' . '/Includes/Interfaces/Endpoint.php',
-        'Ankit\\WCSSC\\Interfaces\\SettingsSubSection' => __DIR__ . '/../..' . '/Includes/Interfaces/SettingsSubSection.php',
-        'Ankit\\WCSSC\\SaveShareCart' => __DIR__ . '/../..' . '/Includes/SaveShareCart.php',
-        'Ankit\\WCSSC\\Settings' => __DIR__ . '/../..' . '/Includes/Settings.php',
-        'Ankit\\WCSSC\\Utility\\Utility' => __DIR__ . '/../..' . '/Includes/Utility/Utility.php',
+        'Ankit\\WCSSC\\Admin\\ActivityFormatter' => __DIR__ . '/../..' . '/src/php/Admin/ActivityFormatter.php',
+        'Ankit\\WCSSC\\Admin\\AdminHooks' => __DIR__ . '/../..' . '/src/php/Admin/AdminHooks.php',
+        'Ankit\\WCSSC\\Admin\\AdminMenu' => __DIR__ . '/../..' . '/src/php/Admin/AdminMenu.php',
+        'Ankit\\WCSSC\\Admin\\AdminTabs' => __DIR__ . '/../..' . '/src/php/Admin/AdminTabs.php',
+        'Ankit\\WCSSC\\Admin\\Capability' => __DIR__ . '/../..' . '/src/php/Admin/Capability.php',
+        'Ankit\\WCSSC\\Admin\\CartMetaBoxes' => __DIR__ . '/../..' . '/src/php/Admin/CartMetaBoxes.php',
+        'Ankit\\WCSSC\\Admin\\OverviewPage' => __DIR__ . '/../..' . '/src/php/Admin/OverviewPage.php',
+        'Ankit\\WCSSC\\Admin\\SettingsPage' => __DIR__ . '/../..' . '/src/php/Admin/SettingsPage.php',
+        'Ankit\\WCSSC\\Admin\\SettingsSchema' => __DIR__ . '/../..' . '/src/php/Admin/SettingsSchema.php',
+        'Ankit\\WCSSC\\Application\\Analytics\\EventRecorder' => __DIR__ . '/../..' . '/src/php/Application/Analytics/EventRecorder.php',
+        'Ankit\\WCSSC\\Application\\Analytics\\StatsService' => __DIR__ . '/../..' . '/src/php/Application/Analytics/StatsService.php',
+        'Ankit\\WCSSC\\Application\\Captcha\\CaptchaFactory' => __DIR__ . '/../..' . '/src/php/Application/Captcha/CaptchaFactory.php',
+        'Ankit\\WCSSC\\Application\\Captcha\\NullVerifier' => __DIR__ . '/../..' . '/src/php/Application/Captcha/NullVerifier.php',
+        'Ankit\\WCSSC\\Application\\Captcha\\RemoteVerifier' => __DIR__ . '/../..' . '/src/php/Application/Captcha/RemoteVerifier.php',
+        'Ankit\\WCSSC\\Application\\EmailCartService' => __DIR__ . '/../..' . '/src/php/Application/EmailCartService.php',
+        'Ankit\\WCSSC\\Application\\HumanVerification' => __DIR__ . '/../..' . '/src/php/Application/HumanVerification.php',
+        'Ankit\\WCSSC\\Application\\LoadCartService' => __DIR__ . '/../..' . '/src/php/Application/LoadCartService.php',
+        'Ankit\\WCSSC\\Application\\LoadResult' => __DIR__ . '/../..' . '/src/php/Application/LoadResult.php',
+        'Ankit\\WCSSC\\Application\\OrderAttribution' => __DIR__ . '/../..' . '/src/php/Application/OrderAttribution.php',
+        'Ankit\\WCSSC\\Application\\SavedCartsService' => __DIR__ . '/../..' . '/src/php/Application/SavedCartsService.php',
+        'Ankit\\WCSSC\\Application\\ShareCartService' => __DIR__ . '/../..' . '/src/php/Application/ShareCartService.php',
+        'Ankit\\WCSSC\\Blocks\\BlocksIntegration' => __DIR__ . '/../..' . '/src/php/Blocks/BlocksIntegration.php',
+        'Ankit\\WCSSC\\Channels\\ActionChannel' => __DIR__ . '/../..' . '/src/php/Channels/ActionChannel.php',
+        'Ankit\\WCSSC\\Channels\\ChannelRegistry' => __DIR__ . '/../..' . '/src/php/Channels/ChannelRegistry.php',
+        'Ankit\\WCSSC\\Channels\\UrlChannel' => __DIR__ . '/../..' . '/src/php/Channels/UrlChannel.php',
+        'Ankit\\WCSSC\\Compat\\FeaturesCompat' => __DIR__ . '/../..' . '/src/php/Compat/FeaturesCompat.php',
+        'Ankit\\WCSSC\\Compat\\LegacyPostsController' => __DIR__ . '/../..' . '/src/php/Compat/LegacyPostsController.php',
+        'Ankit\\WCSSC\\Compat\\LegacyRestRoutes' => __DIR__ . '/../..' . '/src/php/Compat/LegacyRestRoutes.php',
+        'Ankit\\WCSSC\\Container' => __DIR__ . '/../..' . '/src/php/Container.php',
+        'Ankit\\WCSSC\\Contracts\\CaptchaVerifier' => __DIR__ . '/../..' . '/src/php/Contracts/CaptchaVerifier.php',
+        'Ankit\\WCSSC\\Contracts\\CartRepository' => __DIR__ . '/../..' . '/src/php/Contracts/CartRepository.php',
+        'Ankit\\WCSSC\\Contracts\\Channel' => __DIR__ . '/../..' . '/src/php/Contracts/Channel.php',
+        'Ankit\\WCSSC\\Contracts\\EventStore' => __DIR__ . '/../..' . '/src/php/Contracts/EventStore.php',
+        'Ankit\\WCSSC\\Contracts\\Hookable' => __DIR__ . '/../..' . '/src/php/Contracts/Hookable.php',
+        'Ankit\\WCSSC\\Contracts\\Placement' => __DIR__ . '/../..' . '/src/php/Contracts/Placement.php',
+        'Ankit\\WCSSC\\Contracts\\ServiceProvider' => __DIR__ . '/../..' . '/src/php/Contracts/ServiceProvider.php',
+        'Ankit\\WCSSC\\Domain\\Attribution' => __DIR__ . '/../..' . '/src/php/Domain/Attribution.php',
+        'Ankit\\WCSSC\\Domain\\CartException' => __DIR__ . '/../..' . '/src/php/Domain/CartException.php',
+        'Ankit\\WCSSC\\Domain\\CartItem' => __DIR__ . '/../..' . '/src/php/Domain/CartItem.php',
+        'Ankit\\WCSSC\\Domain\\Event' => __DIR__ . '/../..' . '/src/php/Domain/Event.php',
+        'Ankit\\WCSSC\\Domain\\EventType' => __DIR__ . '/../..' . '/src/php/Domain/EventType.php',
+        'Ankit\\WCSSC\\Domain\\SharedCart' => __DIR__ . '/../..' . '/src/php/Domain/SharedCart.php',
+        'Ankit\\WCSSC\\Frontend\\AccountPage' => __DIR__ . '/../..' . '/src/php/Frontend/AccountPage.php',
+        'Ankit\\WCSSC\\Frontend\\Assets' => __DIR__ . '/../..' . '/src/php/Frontend/Assets.php',
+        'Ankit\\WCSSC\\Frontend\\ClientConfig' => __DIR__ . '/../..' . '/src/php/Frontend/ClientConfig.php',
+        'Ankit\\WCSSC\\Frontend\\LoadCartHandler' => __DIR__ . '/../..' . '/src/php/Frontend/LoadCartHandler.php',
+        'Ankit\\WCSSC\\Frontend\\MountPoint' => __DIR__ . '/../..' . '/src/php/Frontend/MountPoint.php',
+        'Ankit\\WCSSC\\Frontend\\SharedCartPage' => __DIR__ . '/../..' . '/src/php/Frontend/SharedCartPage.php',
+        'Ankit\\WCSSC\\Frontend\\Shortcode' => __DIR__ . '/../..' . '/src/php/Frontend/Shortcode.php',
+        'Ankit\\WCSSC\\Http\\AbstractController' => __DIR__ . '/../..' . '/src/php/Http/AbstractController.php',
+        'Ankit\\WCSSC\\Http\\CartsController' => __DIR__ . '/../..' . '/src/php/Http/CartsController.php',
+        'Ankit\\WCSSC\\Http\\EmailController' => __DIR__ . '/../..' . '/src/php/Http/EmailController.php',
+        'Ankit\\WCSSC\\Http\\ShareController' => __DIR__ . '/../..' . '/src/php/Http/ShareController.php',
+        'Ankit\\WCSSC\\Http\\StatsController' => __DIR__ . '/../..' . '/src/php/Http/StatsController.php',
+        'Ankit\\WCSSC\\Infrastructure\\Database\\Schema' => __DIR__ . '/../..' . '/src/php/Infrastructure/Database/Schema.php',
+        'Ankit\\WCSSC\\Infrastructure\\Database\\TableEventStore' => __DIR__ . '/../..' . '/src/php/Infrastructure/Database/TableEventStore.php',
+        'Ankit\\WCSSC\\Infrastructure\\LegacyCartNormalizer' => __DIR__ . '/../..' . '/src/php/Infrastructure/LegacyCartNormalizer.php',
+        'Ankit\\WCSSC\\Infrastructure\\PostType' => __DIR__ . '/../..' . '/src/php/Infrastructure/PostType.php',
+        'Ankit\\WCSSC\\Infrastructure\\PostTypeCartRepository' => __DIR__ . '/../..' . '/src/php/Infrastructure/PostTypeCartRepository.php',
+        'Ankit\\WCSSC\\Infrastructure\\RateLimiter' => __DIR__ . '/../..' . '/src/php/Infrastructure/RateLimiter.php',
+        'Ankit\\WCSSC\\Infrastructure\\SettingsRepository' => __DIR__ . '/../..' . '/src/php/Infrastructure/SettingsRepository.php',
+        'Ankit\\WCSSC\\Infrastructure\\TokenGenerator' => __DIR__ . '/../..' . '/src/php/Infrastructure/TokenGenerator.php',
+        'Ankit\\WCSSC\\Infrastructure\\VisitorHasher' => __DIR__ . '/../..' . '/src/php/Infrastructure/VisitorHasher.php',
+        'Ankit\\WCSSC\\Infrastructure\\WooCartGateway' => __DIR__ . '/../..' . '/src/php/Infrastructure/WooCartGateway.php',
+        'Ankit\\WCSSC\\Install\\Installer' => __DIR__ . '/../..' . '/src/php/Install/Installer.php',
+        'Ankit\\WCSSC\\Install\\Upgrader' => __DIR__ . '/../..' . '/src/php/Install/Upgrader.php',
+        'Ankit\\WCSSC\\Maintenance\\EventsPruner' => __DIR__ . '/../..' . '/src/php/Maintenance/EventsPruner.php',
+        'Ankit\\WCSSC\\Maintenance\\ExpiredCartsCleaner' => __DIR__ . '/../..' . '/src/php/Maintenance/ExpiredCartsCleaner.php',
+        'Ankit\\WCSSC\\Maintenance\\LegacyCartMigrator' => __DIR__ . '/../..' . '/src/php/Maintenance/LegacyCartMigrator.php',
+        'Ankit\\WCSSC\\Maintenance\\StatsRollup' => __DIR__ . '/../..' . '/src/php/Maintenance/StatsRollup.php',
+        'Ankit\\WCSSC\\Placements\\CartBlockPlacement' => __DIR__ . '/../..' . '/src/php/Placements/CartBlockPlacement.php',
+        'Ankit\\WCSSC\\Placements\\ClassicCartPlacement' => __DIR__ . '/../..' . '/src/php/Placements/ClassicCartPlacement.php',
+        'Ankit\\WCSSC\\Placements\\ClassicCheckoutPlacement' => __DIR__ . '/../..' . '/src/php/Placements/ClassicCheckoutPlacement.php',
+        'Ankit\\WCSSC\\Placements\\MiniCartPlacement' => __DIR__ . '/../..' . '/src/php/Placements/MiniCartPlacement.php',
+        'Ankit\\WCSSC\\Placements\\PlacementRegistry' => __DIR__ . '/../..' . '/src/php/Placements/PlacementRegistry.php',
+        'Ankit\\WCSSC\\Plugin' => __DIR__ . '/../..' . '/src/php/Plugin.php',
+        'Ankit\\WCSSC\\Privacy\\PrivacyHandler' => __DIR__ . '/../..' . '/src/php/Privacy/PrivacyHandler.php',
+        'Ankit\\WCSSC\\Providers\\AdminServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/AdminServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\AnalyticsServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/AnalyticsServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\BlocksServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/BlocksServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\CompatServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/CompatServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\CoreServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/CoreServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\FrontendServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/FrontendServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\MaintenanceServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/MaintenanceServiceProvider.php',
+        'Ankit\\WCSSC\\Providers\\RestServiceProvider' => __DIR__ . '/../..' . '/src/php/Providers/RestServiceProvider.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit424535a20e0d05a18e5d92770c18a097::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit424535a20e0d05a18e5d92770c18a097::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit424535a20e0d05a18e5d92770c18a097::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit8c564ceb79bef846a7977c95b802acd4::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit8c564ceb79bef846a7977c95b802acd4::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit8c564ceb79bef846a7977c95b802acd4::$classMap;
 
         }, null, ClassLoader::class);
     }

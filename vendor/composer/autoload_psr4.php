@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Ankit\\WCSSC\\' => array($baseDir . '/Includes'),
+    'Ankit\\WCSSC\\' => array($baseDir . '/src/php'),
 );
