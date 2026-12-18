@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Providers;
 
+use Ankit\WCSSC\Application\LinkPreviewText;
 use Ankit\WCSSC\Application\LoadCartService;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Channels\ChannelRegistry;
@@ -16,6 +17,7 @@ use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\ServiceProvider;
 use Ankit\WCSSC\Frontend\AccountPage;
 use Ankit\WCSSC\Frontend\Assets;
+use Ankit\WCSSC\Frontend\CartQueryGuard;
 use Ankit\WCSSC\Frontend\ClientConfig;
 use Ankit\WCSSC\Frontend\LoadCartHandler;
 use Ankit\WCSSC\Frontend\MountPoint;
@@ -50,9 +52,11 @@ final class FrontendServiceProvider implements ServiceProvider {
 			static fn( Container $c ) => new SharedCartPage(
 				$c->get( CartRepository::class ),
 				$c->get( ShareCartService::class ),
-				$c->get( SettingsRepository::class )
+				$c->get( SettingsRepository::class ),
+				$c->get( LinkPreviewText::class )
 			)
 		);
+		$c->set( LinkPreviewText::class, static fn( Container $c ) => new LinkPreviewText( $c->get( SettingsRepository::class ) ) );
 		$c->set(
 			LoadCartHandler::class,
 			static fn( Container $c ) => new LoadCartHandler(
@@ -71,6 +75,7 @@ final class FrontendServiceProvider implements ServiceProvider {
 			)
 		);
 		$c->set( Shortcode::class, static fn( Container $c ) => new Shortcode( $c->get( MountPoint::class ) ) );
+		$c->set( CartQueryGuard::class, static fn() => new CartQueryGuard() );
 	}
 
 	/**
@@ -82,5 +87,6 @@ final class FrontendServiceProvider implements ServiceProvider {
 		$c->get( LoadCartHandler::class )->register();
 		$c->get( AccountPage::class )->register();
 		$c->get( Shortcode::class )->register();
+		$c->get( CartQueryGuard::class )->register();
 	}
 }

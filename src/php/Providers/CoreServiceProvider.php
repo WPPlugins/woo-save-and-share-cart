@@ -12,13 +12,16 @@ use Ankit\WCSSC\Application\EmailCartService;
 use Ankit\WCSSC\Application\HumanVerification;
 use Ankit\WCSSC\Application\LoadCartService;
 use Ankit\WCSSC\Application\OrderAttribution;
+use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
 use Ankit\WCSSC\Application\SavedCartsService;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Container;
 use Ankit\WCSSC\Contracts\CaptchaVerifier;
 use Ankit\WCSSC\Contracts\CartRepository;
+use Ankit\WCSSC\Contracts\ProductCatalog;
 use Ankit\WCSSC\Contracts\ServiceProvider;
+use Ankit\WCSSC\Infrastructure\GuestAccount;
 use Ankit\WCSSC\Infrastructure\LegacyCartNormalizer;
 use Ankit\WCSSC\Infrastructure\PostType;
 use Ankit\WCSSC\Infrastructure\PostTypeCartRepository;
@@ -26,6 +29,7 @@ use Ankit\WCSSC\Infrastructure\RateLimiter;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 use Ankit\WCSSC\Infrastructure\TokenGenerator;
 use Ankit\WCSSC\Infrastructure\WooCartGateway;
+use Ankit\WCSSC\Infrastructure\WooProductCatalog;
 use Ankit\WCSSC\Install\Upgrader;
 
 defined( 'ABSPATH' ) || exit;
@@ -43,12 +47,15 @@ final class CoreServiceProvider implements ServiceProvider {
 		$c->set( LegacyCartNormalizer::class, static fn() => new LegacyCartNormalizer() );
 		$c->set( CartRepository::class, static fn( Container $c ) => new PostTypeCartRepository( $c->get( LegacyCartNormalizer::class ) ) );
 		$c->set( WooCartGateway::class, static fn() => new WooCartGateway() );
+		$c->set( ProductCatalog::class, static fn() => new WooProductCatalog() );
+		$c->set( CartPreviewBuilder::class, static fn( Container $c ) => new CartPreviewBuilder( $c->get( ProductCatalog::class ) ) );
 		$c->set( TokenGenerator::class, static fn() => new TokenGenerator() );
 		$c->set( RateLimiter::class, static fn() => new RateLimiter() );
 		$c->set( HumanVerification::class, static fn() => new HumanVerification() );
 		$c->set( ChannelRegistry::class, static fn() => new ChannelRegistry() );
 		$c->set( CaptchaVerifier::class, static fn( Container $c ) => CaptchaFactory::from_settings( $c->get( SettingsRepository::class ) ) );
 		$c->set( PostType::class, static fn() => new PostType() );
+		$c->set( GuestAccount::class, static fn() => new GuestAccount() );
 		$c->set( Upgrader::class, static fn( Container $c ) => new Upgrader( $c->get( CartRepository::class ) ) );
 
 		$c->set(
@@ -99,6 +106,7 @@ final class CoreServiceProvider implements ServiceProvider {
 		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
 
 		$c->get( PostType::class )->register();
+		$c->get( GuestAccount::class )->register();
 		$c->get( Upgrader::class )->register();
 		$c->get( OrderAttribution::class )->register();
 	}
