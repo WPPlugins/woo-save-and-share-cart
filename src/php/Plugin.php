@@ -32,6 +32,22 @@ final class Plugin {
 	const API_VERSION = 1;
 
 	/**
+	 * Revision of the extension API within API_VERSION, raised when backward
+	 * compatible extension points are added, so add-ons can check that the hooks
+	 * they need exist.
+	 *
+	 * 1: wcssc_cart_expires, wcssc_reuse_shared_cart, wcssc_load_cart_mode and
+	 *    restricted carts (SharedCart::ATTRIBUTE_RESTRICTED).
+	 * 2: wcssc_cart_display_title and wcssc_cart_edit_show_description.
+	 * 3: wcssc_frontend_extension_scripts, and in JavaScript the wcssc.ready
+	 *    action, channel behaviours shared by every bundle of the page and the
+	 *    wcssc.savedCart.actions filter.
+	 * 4: wcssc_structured_data, wcssc_structured_data_product,
+	 *    wcssc_shared_cart_summary and wcssc_bot_user_agents.
+	 */
+	const API_REVISION = 4;
+
+	/**
 	 * Singleton instance.
 	 *
 	 * @var Plugin|null
