@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'agade/woo-save-share-cart',
-        'pretty_version' => '3.1.1',
-        'version' => '3.1.1.0',
-        'reference' => '0b0a7f57e24273617b314db6b1bc577b66af7622',
+        'pretty_version' => '3.1.2',
+        'version' => '3.1.2.0',
+        'reference' => '157905f9b058fb6967483a0988f0f317295f9ce5',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'agade/woo-save-share-cart' => array(
-            'pretty_version' => '3.1.1',
-            'version' => '3.1.1.0',
-            'reference' => '0b0a7f57e24273617b314db6b1bc577b66af7622',
+            'pretty_version' => '3.1.2',
+            'version' => '3.1.2.0',
+            'reference' => '157905f9b058fb6967483a0988f0f317295f9ce5',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

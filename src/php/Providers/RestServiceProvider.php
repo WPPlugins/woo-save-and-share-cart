@@ -8,14 +8,17 @@
 namespace Ankit\WCSSC\Providers;
 
 use Ankit\WCSSC\Application\EmailCartService;
+use Ankit\WCSSC\Application\EmailFields;
 use Ankit\WCSSC\Application\HumanVerification;
 use Ankit\WCSSC\Application\SavedCartsService;
+use Ankit\WCSSC\Application\Seen\SeenTracker;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Container;
 use Ankit\WCSSC\Contracts\CaptchaVerifier;
 use Ankit\WCSSC\Contracts\ServiceProvider;
 use Ankit\WCSSC\Http\CartsController;
 use Ankit\WCSSC\Http\EmailController;
+use Ankit\WCSSC\Http\SeenController;
 use Ankit\WCSSC\Http\ShareController;
 use Ankit\WCSSC\Infrastructure\RateLimiter;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
@@ -47,6 +50,7 @@ final class RestServiceProvider implements ServiceProvider {
 				$c->get( SavedCartsService::class )
 			)
 		);
+		$c->set( SeenController::class, static fn( Container $c ) => new SeenController( $c->get( SeenTracker::class ) ) );
 		$c->set(
 			EmailController::class,
 			static fn( Container $c ) => new EmailController(
@@ -55,7 +59,8 @@ final class RestServiceProvider implements ServiceProvider {
 				$c->get( CaptchaVerifier::class ),
 				$c->get( HumanVerification::class ),
 				$c->get( RateLimiter::class ),
-				$c->get( SettingsRepository::class )
+				$c->get( SettingsRepository::class ),
+				$c->get( EmailFields::class )
 			)
 		);
 	}
@@ -67,5 +72,6 @@ final class RestServiceProvider implements ServiceProvider {
 		$c->get( ShareController::class )->register();
 		$c->get( CartsController::class )->register();
 		$c->get( EmailController::class )->register();
+		$c->get( SeenController::class )->register();
 	}
 }
