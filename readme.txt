@@ -1,25 +1,27 @@
 === Save and Share Cart for WooCommerce ===
 Contributors: wpgurudev
 Donate link: https://ankitgade.in
-Tags: woocommerce, share cart, save cart, cart link, wishlist
+Tags: share cart, save cart, cart link, save for later, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 WC requires at least: 8.3
-WC tested up to: 11.3
+WC tested up to: 11.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Shoppers share their cart as a link or save it for later. Works with the Cart, Checkout and Mini-Cart blocks and with classic WooCommerce themes.
+Shoppers share their WooCommerce cart as a link (WhatsApp, email, social) and save carts for later. Works with Cart, Checkout and Mini-Cart blocks.
 
 == Description ==
 
-**Turn a cart into a link.** Shoppers press **Share cart**, pick WhatsApp, email, Facebook or any other option, and send the link. Whoever opens it sees the same products with today's prices and adds them all to their own cart in one click.
+**Save and Share Cart for WooCommerce** adds a **Share cart** button to your store. Shoppers send their whole cart as one link on WhatsApp, by email, on Facebook, X, Telegram or LinkedIn, and logged-in customers **save carts for later** in My Account.
 
-https://www.youtube.com/watch?v=f5MVD0rRuKc
+**Turn a cart into a link.** Whoever opens a shared cart link sees the same products with today's prices and adds them all to their own cart in one click.
 
-Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account.
+https://www.youtube.com/watch?v=A17-JRApit8
+
+Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account, like a wish list of whole carts.
 
 It works out of the box with the WooCommerce **Cart and Checkout blocks** (the default since WooCommerce 8.3), the **Mini-Cart block** and the classic cart, checkout and mini cart widget. No page editing needed: activate the plugin and the button is there.
 
@@ -60,7 +62,7 @@ It works out of the box with the WooCommerce **Cart and Checkout blocks** (the d
 
 = See what sharing brings in =
 
-The **WooCommerce > Share Cart** page shows the last 30 days at a glance:
+The **Save & Share Cart** page shows the last 30 days at a glance:
 
 * links shared and opened, carts added to a cart, orders and revenue from shared carts;
 * the top carts and the latest activity;
@@ -79,7 +81,7 @@ Each cart's edit screen lists its products and its own activity.
 
 = Go further with Save and Share Cart Pro =
 
-Everything above is free, with no limits on carts, links or shoppers. When you want to sell more with cart links, **[Save and Share Cart Pro](https://sharecart.ankitgade.in/)** adds four modules. Switch each one on or off under **WooCommerce > Share Cart > Pro**: a module that is off does not load at all.
+Everything above is free, with no limits on carts, links or shoppers. When you want to sell more with cart links, **[Save and Share Cart Pro](https://sharecart.ankitgade.in/)** adds four modules. Switch each one on or off under **Save & Share Cart > Pro**: a module that is off does not load at all.
 
 **🛒 Cart builder: carts made by your team**
 
@@ -152,11 +154,23 @@ The button appears in the Cart block, the classic cart page and the mini cart st
 
 1. Get [Save and Share Cart Pro](https://sharecart.ankitgade.in/pricing.html) and download the Pro zip from your purchase email or customer account.
 2. Keep this plugin installed and active, then upload the Pro zip under **Plugins > Add New Plugin > Upload Plugin** and activate it.
-3. Enter your license key, then switch modules on under **WooCommerce > Share Cart > Pro**.
+3. Enter your license key, then switch modules on under **Save & Share Cart > Pro**.
 
 See the [Pro documentation](https://sharecart.ankitgade.in/) for each feature.
 
 == Frequently Asked Questions ==
+
+= How do shoppers share their WooCommerce cart? =
+
+They press **Share cart** on the cart page, in the mini cart or at checkout, then copy the link or send it on WhatsApp, by email, on Facebook, X, Telegram or LinkedIn, or through their phone's share sheet. The cart link opens a page with the same products and an **Add these products to my cart** button.
+
+= Can customers save their cart for later? =
+
+Yes. Logged-in customers save a cart with a name and an optional note, and find it again under **My Account > Saved carts**, where they add it back to their cart in one click. It works like a wish list for whole carts.
+
+= Can I make a link that adds several products to the cart at once? =
+
+Yes. Fill a cart with the products and quantities you want, press **Share cart** and copy the link. Anyone who opens it adds all of those products to their cart in one click. Use it in newsletters, social posts, ads or customer support replies. With [Pro's Cart builder](https://sharecart.ankitgade.in/features/cart-builder/) you build these carts in the admin instead.
 
 = Does it work with the Cart and Checkout blocks? =
 
@@ -204,7 +218,7 @@ The plugin sends emails with WordPress, like WooCommerce does. If other store em
 
 = Can I see which shared carts led to orders? =
 
-Yes. **WooCommerce > Share Cart** shows how many links were shared and opened, how many carts were loaded, and the orders and revenue that came from shared carts, along with the top carts and recent activity.
+Yes. **Save & Share Cart** shows how many links were shared and opened, how many carts were loaded, and the orders and revenue that came from shared carts, along with the top carts and recent activity.
 
 = Does the plugin store personal data? =
 
@@ -267,11 +281,16 @@ The plugin only contacts other services in the cases below.
 3. Saved cart settings.
 4. The Share cart button in the Cart block.
 5. The share dialog with the link, sharing options and Save cart.
-6. WooCommerce > Share Cart overview: links shared and opened, carts loaded, orders and revenue.
+6. Save & Share Cart overview: links shared and opened, carts loaded, orders and revenue.
 7. Emailing a cart from the share dialog.
 8. Saving a cart with a name and a note.
 
 == Changelog ==
+
+= 3.1.3 =
+
+* Changed: Share Cart moved from the WooCommerce menu to its own menu, Save & Share Cart, with Overview, Carts, Settings and Pro as submenu items. Its pages, links, bookmarks and settings are unchanged, and the settings stay under WooCommerce > Settings > Share Cart. A red dot marks the new menu for each store manager until they first open it, and the submenu item of a tab marked new (such as Pro) until they open that tab.
+* Developers: the Share Cart page's screen id is now `toplevel_page_wcssc` (`AdminScreens::PAGE`). The old id, `woocommerce_page_wcssc`, still matches in the `OnScreens` prompt condition and the `wcssc_prompt_screens` filter; code that compares `get_current_screen()->id` itself should accept both. `Plugin::API_REVISION` is now 7.
 
 = 3.1.2 =
 
@@ -343,6 +362,9 @@ A complete rewrite. Everything from 2.x keeps working.
 [See the changelog of earlier versions](https://plugins.trac.wordpress.org/browser/woo-save-and-share-cart/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.1.3 =
+Share Cart moves from the WooCommerce menu to its own Save & Share Cart menu. Pages, links, bookmarks and settings are unchanged. Using Save and Share Cart Pro? Update Pro too so its tab keeps working.
 
 = 3.1.1 =
 Adds structured data (JSON-LD) to cart pages, item count and total in link previews, and new hooks for extensions. Safe to update: links, saved carts and settings keep working.
